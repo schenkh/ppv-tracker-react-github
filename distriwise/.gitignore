@@ -1,0 +1,5 @@
+# Raw reviews and generated pages are rebuilt by the commands.
+data/
+out/
+# Real results stay on your machine; ledger.example.csv shows the format.
+apps/*/ledger.csv

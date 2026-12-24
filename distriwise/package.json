@@ -1,0 +1,14 @@
+{
+  "name": "distriwise",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Distribution engine for indie apps: mine customer language, log placements, get a verdict per channel.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "mine": "node src/cli.mjs mine",
+    "verdict": "node src/cli.mjs verdict",
+    "week": "node src/cli.mjs week",
+    "test": "node --test"
+  }
+}

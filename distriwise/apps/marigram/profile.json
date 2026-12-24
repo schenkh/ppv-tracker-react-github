@@ -1,0 +1,71 @@
+{
+  "name": "Marigram",
+  "summary": "Mood tracker for people in therapy (iOS).",
+  "storefront": "us",
+  "competitors": [
+    { "name": "Daylio", "id": 1194023242 },
+    { "name": "How We Feel", "id": 1562706384 },
+    { "name": "Bearable", "id": 1482581097 },
+    { "name": "Moodnotes", "id": 1019230398 },
+    { "name": "MindDoc", "id": 1052216403 },
+    { "name": "Clarity", "id": 1010391170 },
+    { "name": "Stoic", "id": 1312926037 },
+    { "name": "eMoods", "id": 1184456130 },
+    { "name": "Moodfit", "id": 1054458809 },
+    { "name": "DBT Coach", "id": 1452264969 },
+    { "name": "DBT Diary Card", "id": 479013889 }
+  ],
+  "themes": [
+    {
+      "id": "share",
+      "label": "Sharing or showing it to a clinician",
+      "pattern": "(share|send|sent|show|showed|email|export|print|pdf|report)[^.]{0,80}(therapist|counsel|psychiatr|psycholog|doctor|provider)"
+    },
+    {
+      "id": "recommended",
+      "label": "A clinician told them to get the app",
+      "pattern": "(therapist|counsell?or|psychiatrist|psychologist|therapy center)s?('s)? (had |has |highly |actually |also )?(recommend|suggest|told me|sent me|introduced|had me|has me|wanted me|asked me|wants me|needed me)|recommend(ed|ation)[^.]{0,40}(by|of|from) (my |a |the )?(old |new |dbt )?(therapist|counsel|psychiatr|psycholog)"
+    },
+    {
+      "id": "clinician",
+      "label": "The reviewer is a clinician who recommends it",
+      "pattern": "\\b(i'm|im|i am|as) (a |an )?(\\w+ ){0,3}(therapist|counsell?or|psychologist|psychotherapist|clinician)\\b|my (clients|patients)"
+    },
+    {
+      "id": "memory",
+      "label": "Forgetting the week by session time",
+      "pattern": "(forget|remember|recall|memory|look back)[^.]{0,120}(therap|counsel|session|psychiatr)|(therap|counsel|session|psychiatr)[^.]{0,120}(forget|remember|recall|memory|look back)"
+    },
+    {
+      "id": "between",
+      "label": "Using it between sessions",
+      "pattern": "between (my )?(therapy |counseling )?(sessions|appointments|visits|meetings)"
+    },
+    {
+      "id": "no_therapist",
+      "label": "Can't afford or don't have a therapist",
+      "pattern": "(can't|cannot|couldn't) afford (a )?therap|without a therapist|don't have a therapist|between therapists|if i had the money for a therapist"
+    },
+    {
+      "id": "paywall",
+      "label": "Paywall complaints",
+      "pattern": "(paywall|pay wall|behind a pay|have to pay|premium|subscription)[^.]{0,80}(useless|ridiculous|disappoint|can't afford|cannot afford|greedy|money grab|scam|berat|bug you)"
+    }
+  ],
+  "rules": {
+    "weeks": 3,
+    "min_placements": 9,
+    "min_installs": 5,
+    "min_reach_per_placement": 50,
+    "min_week2_retention": 0.3
+  },
+  "channels": [
+    {
+      "id": "therapists",
+      "name": "Therapist referrals",
+      "start": null,
+      "rules": { "min_placements": 3, "min_installs": 4, "min_reach_per_placement": 1, "min_week2_retention": 0.5 },
+      "changes": []
+    }
+  ]
+}
