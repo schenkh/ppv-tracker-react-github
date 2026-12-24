@@ -28,11 +28,20 @@ function themeBlock(t, total) {
   </article>`;
 }
 
-export function buildWeekPage({ profile, verdicts, language, today }) {
+function phraseTable(phrases) {
+  if (!phrases.length) {
+    return '<p class="meta">No phrases logged yet. Add <code>phrase=</code> to a ledger row to see which customer sentences bring installs.</p>';
+  }
+  const rows = phrases.map((p) => `<tr><td>${esc(p.label)}</td><td>${p.placements}</td><td>${p.reach}</td><td>${p.page_views}</td><td>${p.installs}</td><td>${fmt(p.installsPerPlacement, 2)}</td><td>${esc(p.channels.join(', '))}</td></tr>`).join('');
+  return `<div class="tablewrap"><table><thead><tr><th>Phrase</th><th>Placements</th><th>Reach</th><th>Page views</th><th>Installs</th><th>Installs per placement</th><th>Channels</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <p class="meta">A number counts toward a phrase only when its ledger row names that phrase.</p>`;
+}
+
+export function buildWeekPage({ profile, verdicts, phrases = [], language, today }) {
   const lang = language
     ? `<p class="meta">${language.total} reviews from ${language.apps} apps, newest ${esc(language.newest)}, oldest ${esc(language.oldest)}. Counts are keyword matches, so treat them as rough minimums.${language.failed?.length ? ` Could not fetch: ${esc(language.failed.map((f) => f.app).join(', '))}.` : ''}</p>
        <div class="themes">${language.themes.filter((t) => t.count > 0).map((t) => themeBlock(t, language.total)).join('')}</div>`
-    : `<p class="meta">No reviews mined yet. Run <code>npm run mine -- ${esc(profile.id)}</code>.</p>`;
+    : `<p class="meta">No reviews mined yet. Run <code>node src/cli.mjs mine ${esc(profile.id)}</code>.</p>`;
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(profile.name)} distribution week</title>
@@ -66,10 +75,16 @@ dt{font-size:13px;color:var(--muted)}dd{margin:0;font-weight:600}
 .quotes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .quotes li{border-left:2px solid var(--line);padding-left:12px;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
 code{font-size:14px}
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child,th:last-child,td:last-child{text-align:left}
+th{color:var(--muted);font-weight:600}tr:last-child td{border-bottom:0}
 </style></head><body><main>
 <header><h1>${esc(profile.name)} distribution week</h1><p class="meta">${esc(profile.summary || '')} Built ${esc(today)}.</p></header>
 <section><h2>Channel verdicts</h2>
 <div class="channels">${verdicts.map(verdictRow).join('') || '<p class="meta">No channels in the profile yet.</p>'}</div></section>
+<section><h2>Which phrases bring installs</h2>${phraseTable(phrases)}</section>
 <section><h2>What competitors' users say</h2>${lang}</section>
 </main></body></html>
 `;

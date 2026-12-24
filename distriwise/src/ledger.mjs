@@ -46,3 +46,42 @@ export function totalsByChannel(rows) {
   }
   return totals;
 }
+
+/** One CSV line from an object, in the order of `header`. */
+export function toCsvRow(header, obj) {
+  return header.map((h) => {
+    const v = String(obj[h] ?? '');
+    return /[",\n\r]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
+  }).join(',');
+}
+
+export const LEDGER_HEADER = ['date', 'kind', 'channel', 'place', 'asset', 'phrase', 'hook', 'minutes', 'cost', 'reach', 'page_views', 'installs_tracked', 'installs_self_reported', 'active_week2', 'note'];
+
+/**
+ * Adds up results per customer phrase, so you can see which sentences bring installs.
+ * A number counts toward a phrase only when its row names that phrase, so give each
+ * phrase its own tracked link if you want installs split this way.
+ */
+export function totalsByPhrase(rows) {
+  const out = {};
+  for (const r of rows) {
+    if (!r.phrase) continue;
+    const t = (out[r.phrase] ??= { phrase: r.phrase, placements: 0, reach: 0, page_views: 0, tracked: 0, self: 0, channels: new Set() });
+    if ((r.kind || 'placement') === 'placement') t.placements++;
+    t.reach += num(r.reach);
+    t.page_views += num(r.page_views);
+    t.tracked += num(r.installs_tracked);
+    t.self += num(r.installs_self_reported);
+    if (r.channel) t.channels.add(r.channel);
+  }
+  return Object.values(out)
+    .map((t) => {
+      const installs = Math.max(t.tracked, t.self);
+      return {
+        phrase: t.phrase, placements: t.placements, reach: t.reach, page_views: t.page_views, installs,
+        installsPerPlacement: t.placements ? installs / t.placements : null,
+        channels: [...t.channels].sort(),
+      };
+    })
+    .sort((a, b) => b.installs - a.installs || b.page_views - a.page_views || b.reach - a.reach);
+}

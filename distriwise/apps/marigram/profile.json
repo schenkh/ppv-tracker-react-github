@@ -1,7 +1,7 @@
 {
   "name": "Marigram",
   "summary": "Mood tracker for people in therapy (iOS).",
-  "storefront": "us",
+  "storefronts": ["us", "gb", "ca", "au"],
   "competitors": [
     { "name": "Daylio", "id": 1194023242 },
     { "name": "How We Feel", "id": 1562706384 },

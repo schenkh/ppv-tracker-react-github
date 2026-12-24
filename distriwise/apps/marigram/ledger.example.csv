@@ -1,3 +1,3 @@
-date,kind,channel,place,asset,hook,minutes,cost,reach,page_views,installs_tracked,installs_self_reported,active_week2,note
-2027-01-05,placement,therapists,T1,call + explainer,forgetting the week,45,0,1,,,,,"placement = one thing you sent or posted; reach = people who saw it"
-2027-01-19,result,therapists,T1,,,,,,,2,1,1,"result = numbers you read off TestFlight, App Store Connect or the in-app question"
+date,kind,channel,place,asset,phrase,hook,minutes,cost,reach,page_views,installs_tracked,installs_self_reported,active_week2,note
+2027-01-05,placement,therapists,T1,call + explainer,memory,"Remember your week when your therapist asks",45,0,1,,,,,"placement = one thing you sent or posted; phrase = the theme id or customer sentence it used"
+2027-01-19,result,therapists,T1,,memory,,,,,,2,1,1,"result = numbers read off TestFlight, App Store Connect or the in-app question"
